@@ -65,8 +65,14 @@ copyright-unknown Google-sourced images).
   set) so external links can't be injected into Erica's email.
 - **Anti-spam timing token:** The time-trap uses a server-minted, HMAC-signed
   token (`src/lib/formToken.ts`) instead of a client clock value, so clock skew
-  can't silently drop real submissions. Signed with `FORM_TOKEN_SECRET` (a
-  built-in dev fallback is used if unset — set a real value in production).
+  can't silently drop real submissions. Signed with `FORM_TOKEN_SECRET`, which is
+  **required in production and must be set before the first deploy** (this repo
+  is public). In dev a built-in fallback is used so the app runs with zero
+  config. In production that public fallback is deliberately NOT used: if the var
+  is unset the app substitutes a random per-process secret (so a leaked repo
+  string can't forge tokens) and logs a loud warning. The trade-off — tokens
+  won't verify across serverless instances, so real submissions can be rejected —
+  is documented at the top of `formToken.ts`; setting the env var fixes it.
 - **Rate limiting:** Implemented as a dependency-free in-memory per-IP limiter so
   the app runs with zero external services. For production hardening, swap
   `src/lib/rateLimit.ts` for Upstash/Vercel KV (noted in the file). This is

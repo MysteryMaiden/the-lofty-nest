@@ -41,7 +41,7 @@ Copy `.env.example` → `.env.local` for local dev, and set the same keys in
 | `RESEND_FROM_EMAIL` | Recommended | Verified "from" address. Use `onboarding@resend.dev` until the real domain is verified in Resend, then switch to e.g. `hello@theloftynest.com`. |
 | `BLOB_READ_WRITE_TOKEN` | Optional | Vercel Blob token for photo uploads. Without it, the form works but **photos aren't uploaded** (field data still emails). |
 | `BLOB_PUBLIC_HOSTNAME` | Optional | Extra Blob hostname to allowlist for photo URLs if you serve Blob from a custom domain. Defaults to accepting any `*.public.blob.vercel-storage.com` host. |
-| `FORM_TOKEN_SECRET` | Recommended | HMAC secret signing the anti-spam form timing token. The app falls back to a built-in dev secret if unset (so it builds/runs without config), but set a real random value (`openssl rand -base64 32`) in production so tokens can't be forged. |
+| `FORM_TOKEN_SECRET` | **Yes — set before first deploy** | HMAC secret signing the anti-spam form timing token. In dev the app falls back to a built-in secret so it builds/runs without config. In production this repo is public, so that fallback can't be trusted: if this var is unset, the app uses a random per-process secret instead (tokens won't verify across serverless instances, so real submissions can be rejected) and logs a loud warning. Set a real random value (`openssl rand -base64 32`) before going live. |
 
 **Never commit secrets.** `.env*.local` is gitignored.
 
@@ -51,14 +51,17 @@ Copy `.env.example` → `.env.local` for local dev, and set the same keys in
 2. Create a **Resend** account, add an API key, and set `RESEND_API_KEY`.
    Verify the real sending domain in Resend for deliverability; until then use
    the onboarding sender and have Erica whitelist it.
-3. (Optional) Create a **Vercel Blob** store; set `BLOB_READ_WRITE_TOKEN` to
+3. **Set `FORM_TOKEN_SECRET`** to a long random string (`openssl rand -base64 32`)
+   **before the first deploy.** This signs the anti-spam form timing token. This
+   repo is public, so the built-in dev fallback must not be relied on in
+   production; if this var is unset the app falls back to a random per-process
+   secret that can reject legitimate submissions across serverless instances.
+4. (Optional) Create a **Vercel Blob** store; set `BLOB_READ_WRITE_TOKEN` to
    enable consignment photo uploads.
-   - Recommended: set `FORM_TOKEN_SECRET` to a long random string so the
-     anti-spam timing token is signed with a real (non-fallback) secret.
-4. Set `CONSIGN_DEST_EMAIL` to the confirmed destination inbox.
-5. Connect the real domain in Vercel and update `SITE.url` in
+5. Set `CONSIGN_DEST_EMAIL` to the confirmed destination inbox.
+6. Connect the real domain in Vercel and update `SITE.url` in
    `src/content/site.ts` (drives canonical URLs, sitemap, and JSON-LD `@id`).
-6. Confirm the **hours**, **address pin (geo coords)**, and other items in
+7. Confirm the **hours**, **address pin (geo coords)**, and other items in
    `CONTENT-TODO.md` before launch — wrong hours in structured data is worse
    than none.
 
