@@ -1,0 +1,162 @@
+import Link from "next/link";
+import Section from "@/components/Section";
+import SiteImage from "@/components/SiteImage";
+import GalleryGrid from "@/components/GalleryGrid";
+import { SITE, HOURS_SUMMARY, GOOGLE_MAPS_DIRECTIONS } from "@/content/site";
+import { FEATURED_ITEMS } from "@/content/items";
+import { SITE_IMAGES } from "@/lib/images";
+
+export default function HomePage() {
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-sage-50">
+        <div className="absolute inset-0">
+          <SiteImage image={SITE_IMAGES.heroHome} fill rounded={false} priority />
+          <div className="absolute inset-0 bg-white/45" aria-hidden="true" />
+        </div>
+        <div className="container-page relative py-24 sm:py-32">
+          <p className="font-heading text-sm uppercase tracking-[0.2em] text-taupe">
+            Duck Creek Village, Utah
+          </p>
+          <h1 className="mt-3 max-w-2xl font-heading text-5xl text-charcoal sm:text-6xl">
+            Consign to Design
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-charcoal/80">
+            {SITE.shortDescription}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/consign" className="btn-primary">
+              Consign With Us
+            </Link>
+            <Link href="/visit" className="btn-secondary">
+              Visit the Shop
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Intro / what we are */}
+      <Section tone="white">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-heading text-3xl text-charcoal">
+            A curated home-décor boutique in the mountains
+          </h2>
+          <p className="mt-5 text-lg text-taupe">
+            The Lofty Nest is a consignment furniture and home-décor boutique in
+            Duck Creek Village, Utah — quality consigned pieces and new items
+            alike, styled professionally in a warm, inviting setting. We&apos;re a
+            curated shop, not a thrift pile: come find something one-of-a-kind for
+            your cabin, home, or next gift.
+          </p>
+        </div>
+      </Section>
+
+      {/* Hours + location strip */}
+      <Section tone="sage" ariaLabel="Hours and location">
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <div>
+            <h2 className="font-heading text-2xl text-charcoal">Come see us</h2>
+            <p className="mt-3 text-lg text-charcoal/80">{HOURS_SUMMARY}</p>
+            <address className="mt-3 not-italic text-taupe">
+              {SITE.address.street}
+              <br />
+              {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+            </address>
+          </div>
+          <div className="flex flex-wrap gap-4 md:justify-end">
+            <Link href="/visit" className="btn-secondary">
+              Hours &amp; directions
+            </Link>
+            <a
+              href={GOOGLE_MAPS_DIRECTIONS}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              Get directions
+            </a>
+          </div>
+        </div>
+      </Section>
+
+      {/* Featured gallery teaser */}
+      <Section tone="white" ariaLabel="Featured gallery">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="font-heading text-3xl text-charcoal">
+              A look inside the shop
+            </h2>
+            <p className="mt-2 text-taupe">
+              A few favorites — items sell quickly and change often.
+            </p>
+          </div>
+          <Link
+            href="/gallery"
+            className="hidden shrink-0 font-heading text-sm text-taupe hover:text-charcoal sm:inline"
+          >
+            See the gallery →
+          </Link>
+        </div>
+        <div className="mt-8">
+          <GalleryGrid items={FEATURED_ITEMS.slice(0, 6)} />
+        </div>
+        <div className="mt-8 text-center sm:hidden">
+          <Link href="/gallery" className="btn-secondary">
+            See the gallery
+          </Link>
+        </div>
+      </Section>
+
+      {/* Consign teaser */}
+      <Section tone="cream" ariaLabel="Consign with us">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-heading text-3xl text-charcoal">
+            Turn your quality pieces into cash
+          </h2>
+          <p className="mt-5 text-lg text-taupe">
+            We make consigning easy: a simple <strong>50/50 split</strong> on all
+            items, collaborative pricing, and professional merchandising. No need
+            to advertise, answer calls, handle showings, or manage security —
+            we&apos;ll take it from there.
+          </p>
+          <div className="mt-8">
+            <Link href="/consign" className="btn-primary">
+              Start a consignment
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      {/* Setting / area band */}
+      <Section tone="white" ariaLabel="Our setting">
+        <div className="grid items-center gap-10 md:grid-cols-2">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+            <SiteImage
+              image={SITE_IMAGES.settingBand}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
+          <div>
+            <h2 className="font-heading text-3xl text-charcoal">
+              In the heart of Duck Creek Village
+            </h2>
+            <p className="mt-5 text-lg text-taupe">
+              Tucked into a four-season mountain village at 8,400 feet, The Lofty
+              Nest sits just up the road from Cedar Breaks and within an easy
+              drive of Bryce Canyon, Zion, and Cedar City. Whether you&apos;re a
+              local or passing through on a Southern Utah getaway, stop in and
+              find a little something to take home.
+            </p>
+            <div className="mt-8">
+              <Link href="/visit" className="btn-secondary">
+                Plan your visit
+              </Link>
+            </div>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

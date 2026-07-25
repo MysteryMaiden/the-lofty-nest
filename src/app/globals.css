@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sage: #c8dfc9;
+  --sage-50: #eaf3eb;
+  --charcoal: #332e27;
+  --taupe: #6c6158;
+  --cream: #faf8f5;
+  --white: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--white);
+    color: var(--charcoal);
+    font-family: var(--font-nunito-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-varela-round), system-ui, sans-serif;
+    color: var(--charcoal);
+    line-height: 1.15;
+  }
+
+  /* Visible, on-brand focus styles for keyboard users. */
+  :focus-visible {
+    outline: 3px solid var(--charcoal);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-sage px-6 py-3 font-heading text-base font-normal text-charcoal shadow-soft transition-colors hover:bg-[#b6d3b8] focus-visible:outline-charcoal;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-taupe/40 bg-white px-6 py-3 font-heading text-base font-normal text-charcoal transition-colors hover:bg-cream;
+  }
+
+  .link-underline {
+    @apply underline decoration-sage decoration-2 underline-offset-4 hover:decoration-charcoal;
+  }
+}
+
+/* Skip-link: hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  color: var(--charcoal);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 20px -8px rgba(51, 46, 39, 0.3);
+}

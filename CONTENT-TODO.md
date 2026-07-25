@@ -1,0 +1,78 @@
+# Content TODO — The Lofty Nest
+
+Everything below is a placeholder or a best-available default that should be
+confirmed or replaced before (or shortly after) launch. Nothing here blocks the
+site from building or running — these are content/value swaps.
+
+## Client-provided values to confirm (Erica)
+
+| Item | Where | Current placeholder/default | Notes |
+|---|---|---|---|
+| **Current seasonal hours** | `src/content/site.ts` → `HOURS`, `HOURS_SUMMARY`, `OPENING_HOURS_SPEC` | Thu–Sat 10–5, Sun 11–3, Mon–Wed closed | Best-available default from research. Confirm June 2026 + how winter differs. Wrong hours in JSON-LD is worse than none. |
+| **Exact map pin (lat/long)** | `src/content/site.ts` → `SITE.geo` | 37.5266, −112.6324 (approx Duck Creek Village) | Confirm the exact storefront coordinates for JSON-LD `geo`. |
+| **Destination email** | env `CONSIGN_DEST_EMAIL` (+ `SITE.email` public display) | `theloftynest.erica@gmail.com` | Confirm the inbox that should receive form submissions. |
+| **Founding story / Erica's voice** | `src/app/about/page.tsx` (marked NEEDS-ERICA) | Generic narrative around Dec 2013 | Replace with Erica's real story. |
+| **Erica bio** | `src/app/about/page.tsx` (marked NEEDS-ERICA) | Generic owner bio | Replace with her real bio. |
+| **Consignment back-end terms** | `src/app/consign/page.tsx` (marked NEEDS-ERICA) | Omitted, with a "just ask" note | Payout timing, contract length, markdown policy, unsold-item handling — not yet public. |
+| **Official socials** | `src/content/site.ts` → `SITE.socials` | IG `@theloftynest`, FB `/theloftynest` | Confirm these are the single official pages (a duplicate `/theloftynest1` may exist). |
+| **Production domain** | `src/content/site.ts` → `SITE.url` | `https://theloftynest.com` | Update to the real domain once connected in Vercel (drives canonical/sitemap/JSON-LD). |
+
+## Photo slots (replace branded placeholders with real images)
+
+All image slots are centralized in `src/lib/images.ts` (site-wide) and
+`src/content/items.ts` (gallery items). Each currently renders a tasteful sage/
+taupe gradient placeholder — **no copyrighted stock images are used.** Alt text
+is already written for every slot. To swap: drop the real file in
+`public/images/` and change the `src` from `"placeholder:…"` to the file path.
+
+### Site-wide slots (`src/lib/images.ts`)
+
+| Key | Used on | Suggested source |
+|---|---|---|
+| `heroHome` | Home hero | Jade Harris Duck Creek landscape **or** AI-styled boutique interior |
+| `aboutHeader` | Our Story header | Styled boutique interior |
+| `ericaPortrait` | Our Story → Meet Erica | **Real photo of Erica** |
+| `consignHeader` | Consign header | Merchandised furniture/décor |
+| `galleryHeader` | Gallery header | Inside the shop |
+| `visitHeader` | Visit header | **Storefront photo** |
+| `contactHeader` | Contact header | Warm corner of the shop |
+| `settingBand` | Home → setting band | **Jade Harris / Manic Depictions** Duck Creek landscape |
+
+### Gallery item images (`src/content/items.ts`)
+
+All 12 placeholder gallery items use `placeholder:<category>` images. Replace
+each item's `images[].src` with a real product photo path (alt text already
+present). These are illustrative items drawn from the research dossier
+(log-frame bed, antler lamp, terracotta candle holders, etc.) — Erica should
+confirm the real inventory set to showcase, ideally curated AI-generated +
+Jade Harris / owned shop photos (per the locked imagery strategy: do NOT reuse
+copyright-unknown Google-sourced images).
+
+## Nice-to-have
+
+- **Branded favicon:** currently the layout points `icons.icon` at
+  `/logo-transparent.png`. A purpose-built favicon/`.ico` set would be cleaner.
+- **"Consign to Design" script font:** baked into the logo raster only. If Erica
+  wants it as live text anywhere, she needs to supply the font name/file.
+
+## Engineering notes / decisions made under ambiguity
+
+- **Photo upload backend:** Implemented per design (direct-to-Vercel-Blob with
+  short-lived, content-type/size-scoped tokens). It degrades gracefully: with no
+  `BLOB_READ_WRITE_TOKEN`, the form skips upload and still emails field data.
+  Submitted photo URLs are re-validated server-side to originate from the Vercel
+  Blob store (`*.public.blob.vercel-storage.com`, or `BLOB_PUBLIC_HOSTNAME` if
+  set) so external links can't be injected into Erica's email.
+- **Anti-spam timing token:** The time-trap uses a server-minted, HMAC-signed
+  token (`src/lib/formToken.ts`) instead of a client clock value, so clock skew
+  can't silently drop real submissions. Signed with `FORM_TOKEN_SECRET` (a
+  built-in dev fallback is used if unset — set a real value in production).
+- **Rate limiting:** Implemented as a dependency-free in-memory per-IP limiter so
+  the app runs with zero external services. For production hardening, swap
+  `src/lib/rateLimit.ts` for Upstash/Vercel KV (noted in the file). This is
+  best-effort across serverless instances.
+- **Map embed:** Uses a lazy-loaded Google Maps `output=embed` iframe (no API
+  key required). Acceptable for v1; a static-map-image-linking-out approach is
+  the more privacy-light option if desired later.
+- **Email "from" address:** defaults to `onboarding@resend.dev` until the real
+  domain is verified in Resend.
