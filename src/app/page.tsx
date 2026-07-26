@@ -10,19 +10,25 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-sage-50">
+      <section className="relative overflow-hidden bg-charcoal">
         <div className="absolute inset-0">
           <SiteImage image={SITE_IMAGES.heroHome} fill rounded={false} priority />
-          <div className="absolute inset-0 bg-white/45" aria-hidden="true" />
+          {/* Directional scrim: dark on the left where the copy sits (for legible
+              near-white text) fading to clear on the right so the sunset and tree
+              stay vivid. Replaces the old flat white wash that fogged the image. */}
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/70 to-transparent"
+            aria-hidden="true"
+          />
         </div>
         <div className="container-page relative py-24 sm:py-32">
-          <p className="font-heading text-sm uppercase tracking-[0.2em] text-taupe">
+          <p className="font-heading text-sm uppercase tracking-[0.2em] text-sage-50">
             Duck Creek Village, Utah
           </p>
-          <h1 className="mt-3 max-w-2xl font-heading text-5xl text-charcoal sm:text-6xl">
+          <h1 className="mt-3 max-w-2xl font-heading text-5xl text-cream sm:text-6xl">
             Consign to Design
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-charcoal/80">
+          <p className="mt-5 max-w-xl text-lg text-cream/90">
             {SITE.shortDescription}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">

@@ -21,6 +21,12 @@ export const SITE_IMAGES = {
     alt: "Golden sunset behind a lone cottonwood tree over the mountains near Duck Creek Village, Southern Utah",
   },
   aboutHeader: {
+    src: "/images/about-header.jpg",
+    alt: "A golden-hour aspen grove above a lava-rock meadow near Navajo Lake, in the mountains above Duck Creek Village, Southern Utah",
+  },
+  // The real storefront sign — featured inline on the Our Story page rather than
+  // stretched as a header band (it's a dim evening shot that reads best small).
+  storefrontFeature: {
     src: "/images/storefront-sign.jpg",
     alt: "The Lofty Nest storefront sign — a black metal birch-tree cutout with a perched bird and warm string lights on the shop's porch railing",
   },
@@ -30,12 +36,12 @@ export const SITE_IMAGES = {
     placeholderLabel: "Photo of Erica (owner)",
   },
   consignHeader: {
-    src: "/images/armoire-header.jpg",
-    alt: "A rustic four-door knotty-pine armoire on display at The Lofty Nest",
+    src: "/images/consign-header.jpg",
+    alt: "A sweeping high-plateau meadow with sagebrush and distant sunlit pink cliffs near Duck Creek Village, Southern Utah",
   },
   galleryHeader: {
-    src: "/images/store-interior-pano.jpg",
-    alt: "A wide view inside The Lofty Nest, filled with furniture, lamps, florals, and curated home décor",
+    src: "/images/gallery-redrock.jpg",
+    alt: "A sunlit red-rock peak rising above a green mountain meadow under a bright blue sky near Cedar City, Southern Utah",
   },
   visitHeader: {
     src: "/images/duck-creek-pond.jpg",

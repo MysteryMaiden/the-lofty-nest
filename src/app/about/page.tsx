@@ -26,25 +26,34 @@ export default function AboutPage() {
       />
 
       <Section tone="white">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="font-heading text-3xl text-charcoal">
-            How The Lofty Nest began
-          </h2>
-          <p className="mt-5 text-lg text-taupe">
-            The Lofty Nest opened its doors in Duck Creek Village in{" "}
-            <strong>December 2013</strong> with a simple idea: give quality,
-            stylish furniture and home décor a second life — beautifully presented
-            and fairly priced. Owner <strong>Erica</strong> built the shop around
-            the philosophy that consignment should feel like a boutique, not a
-            bargain bin.
-          </p>
-          <p className="mt-4 text-lg text-taupe">
-            {/* NEEDS-ERICA: replace with Erica's real founding story / personal voice. */}
-            From the start, the goal has been to bring a curated, welcoming
-            shopping experience to a four-season mountain town — a place where
-            locals and visitors alike can find something special for their cabin
-            or home.
-          </p>
+        <div className="mx-auto grid max-w-4xl items-center gap-10 md:grid-cols-[1fr_320px]">
+          <div>
+            <h2 className="font-heading text-3xl text-charcoal">
+              How The Lofty Nest began
+            </h2>
+            <p className="mt-5 text-lg text-taupe">
+              The Lofty Nest opened its doors in Duck Creek Village in{" "}
+              <strong>December 2013</strong> with a simple idea: give quality,
+              stylish furniture and home décor a second life — beautifully
+              presented and fairly priced. Owner <strong>Erica</strong> built the
+              shop around the philosophy that consignment should feel like a
+              boutique, not a bargain bin.
+            </p>
+            <p className="mt-4 text-lg text-taupe">
+              {/* NEEDS-ERICA: replace with Erica's real founding story / personal voice. */}
+              From the start, the goal has been to bring a curated, welcoming
+              shopping experience to a four-season mountain town — a place where
+              locals and visitors alike can find something special for their
+              cabin or home.
+            </p>
+          </div>
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-soft">
+            <SiteImage
+              image={SITE_IMAGES.storefrontFeature}
+              fill
+              sizes="(max-width: 768px) 100vw, 320px"
+            />
+          </div>
         </div>
       </Section>
 
