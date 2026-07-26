@@ -35,124 +35,174 @@ export const CATEGORY_LABELS: Record<ItemCategory, string> = {
   other: "Other",
 };
 
-// Placeholder catalog. Images point at the branded placeholder component via
-// the `src` convention "placeholder:<variant>" (see lib/images.ts). Swap each
-// `src` for a real photo path under /public/images when photos arrive.
-// Every spot that needs a real photo is tracked in CONTENT-TODO.md.
+// A representative gallery. These are real photos of pieces The Lofty Nest has
+// carried and styled — they show the KIND of furniture and décor the shop is
+// known for and how it's arranged, not a live, purchasable inventory list.
+// (The photos are from an earlier season; specific pieces have long since sold.)
+// price/status/sku are e-commerce seams and remain UNUSED in v1 (see header).
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: "log-frame-bed",
-    title: "Rustic Log-Frame Bed",
-    category: "furniture",
-    description:
-      "A handsome log-frame bed in warm, natural wood tones — the kind of statement piece that anchors a mountain bedroom. Solidly built and styled for a cozy cabin retreat.",
-    images: [{ src: "placeholder:furniture", alt: "Rustic log-frame bed in warm natural wood" }],
-    status: "available",
-    featured: true,
-  },
-  {
-    id: "antler-table-lamp",
-    title: "Antler Table Lamp",
-    category: "lighting",
-    description:
-      "A sculptural antler-style table lamp that casts a warm glow — a natural fit for a lodge nightstand or entry console.",
-    images: [{ src: "placeholder:lighting", alt: "Antler-style table lamp with warm shade" }],
-    status: "available",
-    featured: true,
-  },
-  {
-    id: "terracotta-candle-holders",
-    title: "Terracotta Candle Holders",
+    id: "shelf-vignette-lamp-and-birds",
+    title: "Styled Shelf Vignette",
     category: "decor",
     description:
-      "Earthy terracotta candle holders — a customer favorite. Simple, warm, and perfect for layering a tablescape.",
-    images: [{ src: "placeholder:decor", alt: "Set of earthy terracotta candle holders" }],
-    status: "available",
+      "The kind of layered vignette you'll find throughout the shop: a black drum lamp banded in white lace, a nubby cream pillow, a pair of little white ceramic birds, and faux hydrangea in a galvanized bin, all set on a wood-crate shelf.",
+    images: [
+      {
+        src: "/images/gallery/shelf-vignette-lamp-and-birds.jpg",
+        alt: "Shelf vignette with a black lace-banded lamp, cream pillow, two white ceramic birds, and hydrangea in a galvanized bin",
+      },
+    ],
     featured: true,
   },
   {
     id: "cowhide-butterfly-chair",
-    title: "Cowhide Butterfly Chair",
+    title: "Cowhide Butterfly Chair & Burl Table",
     category: "furniture",
     description:
-      "A cowhide butterfly chair with rustic character — texture and comfort in equal measure for a reading nook or den.",
-    images: [{ src: "placeholder:furniture", alt: "Cowhide butterfly chair with metal frame" }],
-    status: "available",
+      "Rustic-mountain seating the way we like to style it — a cowhide butterfly chair with a chunky fringe pillow beside a live-edge burl table topped with galvanized vases of berry stems, over a red Persian rug.",
+    images: [
+      {
+        src: "/images/gallery/cowhide-butterfly-chair.jpg",
+        alt: "Cowhide butterfly chair with a fringe pillow next to a live-edge burl table holding galvanized vases of berry stems on a red Persian rug",
+      },
+    ],
     featured: true,
   },
   {
-    id: "galvanized-olive-bucket",
-    title: "Galvanized Olive-Bucket Florals",
-    category: "decor",
-    description:
-      "A galvanized olive bucket arranged with seasonal florals — farmhouse charm that brightens an entry or mantel.",
-    images: [{ src: "placeholder:decor", alt: "Galvanized olive bucket with floral arrangement" }],
-    status: "available",
-    featured: true,
-  },
-  {
-    id: "carved-wood-console",
-    title: "Carved Wood Console Table",
+    id: "log-loft-bed-cabin-bedroom",
+    title: "Pine Log Loft Bed",
     category: "furniture",
     description:
-      "A carved wood console with plenty of presence — ideal behind a sofa or as a welcoming entry table.",
-    images: [{ src: "placeholder:furniture", alt: "Carved wood console table" }],
-    status: "available",
+      "A quintessential cabin bedroom set piece: a natural pine log loft bed, styled here with a cowhide butterfly chair, an antler lamp, vintage snowshoes, and a pine nightstand in soft window light.",
+    images: [
+      {
+        src: "/images/gallery/log-loft-bed-cabin-bedroom.jpg",
+        alt: "Natural pine log loft bed staged with a cowhide chair, antler lamp, snowshoes, and a pine nightstand",
+      },
+    ],
     featured: true,
   },
   {
-    id: "woven-throw-pillows",
-    title: "Woven Throw Pillows",
-    category: "decor",
-    description:
-      "A curated mix of woven throw pillows in warm, natural tones to layer onto a sofa or bed.",
-    images: [{ src: "placeholder:decor", alt: "Woven throw pillows in warm natural tones" }],
-    status: "available",
-  },
-  {
-    id: "vintage-lantern-pair",
-    title: "Vintage Lantern Pair",
-    category: "lighting",
-    description:
-      "A matched pair of vintage-style lanterns — candle-ready, with a soft, rustic patina.",
-    images: [{ src: "placeholder:lighting", alt: "Pair of vintage-style metal lanterns" }],
-    status: "available",
-  },
-  {
-    id: "pine-cone-garland",
-    title: "Pinecone Holiday Garland",
+    id: "spring-floral-display",
+    title: "Seasonal Floral Display",
     category: "seasonal",
     description:
-      "A natural pinecone garland for the holiday season — equal parts cabin and Christmas.",
-    images: [{ src: "placeholder:seasonal", alt: "Natural pinecone holiday garland" }],
-    status: "available",
+      "Seasonal styling comes through the shop all year. This spring display gathers galvanized olive buckets of red geraniums, daisies, and roses on a wood-spool table, with a little black owl and a \"let your joy burst forth like flowers in the spring\" sign.",
+    images: [
+      {
+        src: "/images/gallery/spring-floral-display.jpg",
+        alt: "Spring display of galvanized olive buckets filled with geraniums, daisies, and roses on a wood-spool table with a black owl figurine",
+      },
+    ],
+    featured: true,
   },
   {
-    id: "stoneware-serving-bowl",
-    title: "Stoneware Serving Bowl",
+    id: "cedar-mountain-candles",
+    title: "Local Cedar Mountain Candles",
     category: "decor",
     description:
-      "A generous stoneware serving bowl in a soft glaze — beautiful on a table or a shelf.",
-    images: [{ src: "placeholder:decor", alt: "Glazed stoneware serving bowl" }],
-    status: "available",
+      "We love carrying local makers. These Cedar Mountain candles — poured right here in Duck Creek, Utah — come under glass cloches on natural wood rounds.",
+    images: [
+      {
+        src: "/images/gallery/cedar-mountain-candles.jpg",
+        alt: "Glass cloche candles labeled Cedar Mountain Candle, Duck Creek Utah, displayed on natural wood rounds",
+      },
+    ],
+    featured: true,
   },
   {
-    id: "reclaimed-wood-shelf",
-    title: "Reclaimed Wood Wall Shelf",
-    category: "furniture",
+    id: "woodland-tableware-shelf",
+    title: "Woodland Tableware Shelf",
+    category: "decor",
     description:
-      "A reclaimed wood wall shelf with iron brackets — a practical, characterful spot for small décor.",
-    images: [{ src: "placeholder:furniture", alt: "Reclaimed wood wall shelf with iron brackets" }],
-    status: "available",
+      "A live-edge shelf merchandised with the woodland tabletop goods the shop is known for — deer-motif plates, speckled stoneware mugs, and framed moose art.",
+    images: [
+      {
+        src: "/images/gallery/woodland-tableware-shelf.jpg",
+        alt: "Live-edge wood shelf displaying woodland deer plates, stoneware mugs, and moose wall art",
+      },
+    ],
   },
   {
-    id: "string-light-bundle",
-    title: "Warm String Lights",
+    id: "ceramic-bottle-lamps",
+    title: "Whitewashed Bottle Lamps",
     category: "lighting",
     description:
-      "Soft warm-white string lights to add a gentle glow to a porch, mantel, or window.",
-    images: [{ src: "placeholder:lighting", alt: "Bundle of warm-white string lights" }],
-    status: "available",
+      "Soft, airy lighting: whitewashed ceramic bottle lamps with a botanical transfer print, styled with greenery and a pair of gothic-arch window frames on a glass table.",
+    images: [
+      {
+        src: "/images/gallery/ceramic-bottle-lamps.jpg",
+        alt: "Whitewashed ceramic bottle lamps with botanical prints beside twin gothic-arch window frames on a glass table",
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: "rustic-stoneware-tableware",
+    title: "Rustic Stoneware & Table Goods",
+    category: "decor",
+    description:
+      "Farmhouse-table styling: speckled stoneware bowls tucked in a wood crate, glass tumblers, and branch candle holders arranged on a burlap runner.",
+    images: [
+      {
+        src: "/images/gallery/rustic-stoneware-tableware.jpg",
+        alt: "Speckled stoneware bowls in a wood crate with glass tumblers and branch candle holders on a burlap runner",
+      },
+    ],
+  },
+  {
+    id: "live-edge-dining-table",
+    title: "Live-Edge Walnut Dining Table",
+    category: "furniture",
+    description:
+      "A statement live-edge walnut dining table on a black steel base, staged over a red Persian rug with a woven runner and pottery — the kind of anchor furniture piece that turns up on the floor.",
+    images: [
+      {
+        src: "/images/gallery/live-edge-dining-table.jpg",
+        alt: "Live-edge walnut dining table on a black metal base set on a red Persian rug with a woven runner and pottery",
+      },
+    ],
+  },
+  {
+    id: "antler-pinecone-light-fixtures",
+    title: "Antler & Pinecone Light Fixtures",
+    category: "lighting",
+    description:
+      "Cabin-rustic lighting through and through: branch-style vanity fixtures cast to look like antlers and pinecones, with softly frosted bell shades.",
+    images: [
+      {
+        src: "/images/gallery/antler-pinecone-light-fixtures.jpg",
+        alt: "Three antler- and pinecone-style branch light fixtures with frosted bell shades laid on weathered wood",
+      },
+    ],
+  },
+  {
+    id: "knotty-pine-armoire",
+    title: "Knotty-Pine Armoire",
+    category: "furniture",
+    description:
+      "A substantial four-door knotty-pine armoire with paneled doors and wrought-iron hardware — an example of the warm, solid-wood furniture that comes through the shop.",
+    images: [
+      {
+        src: "/images/gallery/knotty-pine-armoire.jpg",
+        alt: "Rustic four-door knotty-pine armoire with paneled doors and wrought-iron hinges in warm store light",
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: "boho-vest-and-pendant",
+    title: "Boho Vest & Pendant",
+    category: "other",
+    description:
+      "The shop carries apparel and accessories too. Here, a printed boho vest is layered on a dress form with a long stone pendant necklace.",
+    images: [
+      {
+        src: "/images/gallery/boho-vest-and-pendant.jpg",
+        alt: "Printed boho vest on a dress-form mannequin styled with a long stone pendant necklace",
+      },
+    ],
   },
 ];
 

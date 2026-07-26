@@ -96,11 +96,25 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-taupe/15">
-        <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-taupe sm:flex-row">
-          <p>
-            © {year} {SITE.name} · Est. {SITE.foundedYear}
+        <div className="container-page py-6 text-xs text-taupe">
+          <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
+            <p>
+              © {year} {SITE.name} · Est. {SITE.foundedYear}
+            </p>
+            <p>Duck Creek Village, Utah</p>
+          </div>
+          <p className="mt-4 text-center sm:text-left">
+            Landscape photography © Makayla Jade Harris / Manic Depictions (
+            <a
+              href="https://duckcreekphotography.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-underline"
+            >
+              duckcreekphotography.com
+            </a>
+            ), used with permission.
           </p>
-          <p>Duck Creek Village, Utah</p>
         </div>
       </div>
     </footer>

@@ -20,33 +20,37 @@ site from building or running — these are content/value swaps.
 ## Photo slots (replace branded placeholders with real images)
 
 All image slots are centralized in `src/lib/images.ts` (site-wide) and
-`src/content/items.ts` (gallery items). Each currently renders a tasteful sage/
-taupe gradient placeholder — **no copyrighted stock images are used.** Alt text
-is already written for every slot. To swap: drop the real file in
-`public/images/` and change the `src` from `"placeholder:…"` to the file path.
+`src/content/items.ts` (gallery items). Most slots are now filled with real,
+web-optimized photos from the vetted photo library (`assets/photo-library/`,
+see `CATALOG.md`). The remaining placeholder(s) still render a tasteful sage/
+taupe gradient — **no copyrighted stock images are used.**
 
 ### Site-wide slots (`src/lib/images.ts`)
 
-| Key | Used on | Suggested source |
+| Key | Used on | Status |
 |---|---|---|
-| `heroHome` | Home hero | Jade Harris Duck Creek landscape **or** AI-styled boutique interior |
-| `aboutHeader` | Our Story header | Styled boutique interior |
-| `ericaPortrait` | Our Story → Meet Erica | **Real photo of Erica** |
-| `consignHeader` | Consign header | Merchandised furniture/décor |
-| `galleryHeader` | Gallery header | Inside the shop |
-| `visitHeader` | Visit header | **Storefront photo** |
-| `contactHeader` | Contact header | Warm corner of the shop |
-| `settingBand` | Home → setting band | **Jade Harris / Manic Depictions** Duck Creek landscape |
+| ~~`heroHome`~~ | Home hero | ✅ Jade — Cedar City golden sunset (`hero-home.jpg`) |
+| ~~`aboutHeader`~~ | Our Story header | ✅ Erica — the storefront sign (`storefront-sign.jpg`) |
+| `ericaPortrait` | Our Story → Meet Erica | ⏳ **STILL OUTSTANDING — needs a real photo of Erica.** No photo of her exists in the library; kept as a `placeholder:` slot. Do not substitute stock/AI/another person. |
+| ~~`consignHeader`~~ | Consign header | ✅ Erica — knotty-pine armoire (`armoire-header.jpg`) |
+| ~~`galleryHeader`~~ | Gallery header | ✅ Erica — store-interior panorama (`store-interior-pano.jpg`) |
+| `visitHeader` | Visit header | ⚠️ Filled with a Jade **Duck Creek pond** landscape (`duck-creek-pond.jpg`) as a stand-in. **A real storefront/exterior photo is still wanted** — the only storefront image in the library is the porch *sign* (now on the About header), not a building exterior. |
+| ~~`contactHeader`~~ | Contact header | ✅ Jade — Cedar City warm sunset (`cedar-city-sunset.jpg`) |
+| ~~`settingBand`~~ | Home → setting band | ✅ Jade — Asay Knoll sage meadow (`asay-knoll-meadow.jpg`) |
+
+**Jade Harris landscapes require the photo credit** (now shown site-wide in the
+footer): "Landscape photography © Makayla Jade Harris / Manic Depictions
+(duckcreekphotography.com), used with permission."
 
 ### Gallery item images (`src/content/items.ts`)
 
-All 12 placeholder gallery items use `placeholder:<category>` images. Replace
-each item's `images[].src` with a real product photo path (alt text already
-present). These are illustrative items drawn from the research dossier
-(log-frame bed, antler lamp, terracotta candle holders, etc.) — Erica should
-confirm the real inventory set to showcase, ideally curated AI-generated +
-Jade Harris / owned shop photos (per the locked imagery strategy: do NOT reuse
-copyright-unknown Google-sourced images).
+✅ **Filled.** All 12 gallery items now use real, optimized photos of pieces the
+shop has carried and styled (Erica's own in-store photos, `public/images/gallery/`).
+Titles, descriptions, and alt text describe what is actually in each photo.
+**Important framing:** these photos are from an earlier season and are **not
+current inventory** — the gallery copy is deliberately written as
+"representative of what we carry and how we style it," not a live/purchasable
+list. Do not present them as buyable stock.
 
 ## Nice-to-have
 

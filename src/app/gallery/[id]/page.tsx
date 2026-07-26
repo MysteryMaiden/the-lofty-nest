@@ -75,11 +75,15 @@ export default async function GalleryItemPage({ params }: Params) {
             ) : null}
 
             {/* v1 is a visual gallery only — no prices or cart. The price/status
-                fields on GalleryItem are reserved for a future shop. */}
+                fields on GalleryItem are reserved for a future shop. These are
+                representative photos, not live stock, so the copy invites a
+                visit rather than promising this exact piece is available. */}
             <div className="mt-8 rounded-2xl bg-sage-50 p-6">
               <p className="text-charcoal">
-                Interested in this piece? Inventory sells quickly and changes
-                often — call us to check availability, or stop by the shop.
+                This is a look at the kind of piece we love to carry, from an
+                earlier season on the floor. Our stock is one-of-a-kind and
+                always changing — call or stop by to see what&apos;s in the shop
+                right now.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a href={SITE.phoneHref} className="btn-primary">

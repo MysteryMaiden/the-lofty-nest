@@ -17,14 +17,12 @@ export type ImageRef = {
 
 export const SITE_IMAGES = {
   heroHome: {
-    src: "placeholder:hero",
-    alt: "The Lofty Nest boutique interior, warmly styled with consignment furniture and home décor",
-    placeholderLabel: "Hero — Duck Creek landscape or styled boutique interior",
+    src: "/images/hero-home.jpg",
+    alt: "Golden sunset behind a lone cottonwood tree over the mountains near Duck Creek Village, Southern Utah",
   },
   aboutHeader: {
-    src: "placeholder:hero",
-    alt: "Inside The Lofty Nest, a curated consignment boutique in Duck Creek Village",
-    placeholderLabel: "Our Story header image",
+    src: "/images/storefront-sign.jpg",
+    alt: "The Lofty Nest storefront sign — a black metal birch-tree cutout with a perched bird and warm string lights on the shop's porch railing",
   },
   ericaPortrait: {
     src: "placeholder:portrait",
@@ -32,29 +30,24 @@ export const SITE_IMAGES = {
     placeholderLabel: "Photo of Erica (owner)",
   },
   consignHeader: {
-    src: "placeholder:band",
-    alt: "Beautifully merchandised furniture and décor at The Lofty Nest",
-    placeholderLabel: "Consign header image",
+    src: "/images/armoire-header.jpg",
+    alt: "A rustic four-door knotty-pine armoire on display at The Lofty Nest",
   },
   galleryHeader: {
-    src: "placeholder:band",
-    alt: "A look inside The Lofty Nest boutique",
-    placeholderLabel: "Gallery header image",
+    src: "/images/store-interior-pano.jpg",
+    alt: "A wide view inside The Lofty Nest, filled with furniture, lamps, florals, and curated home décor",
   },
   visitHeader: {
-    src: "placeholder:band",
-    alt: "The Lofty Nest storefront in Duck Creek Village, Utah",
-    placeholderLabel: "Visit header / storefront photo",
+    src: "/images/duck-creek-pond.jpg",
+    alt: "A clear alpine pond ringed by meadow and pine forest in Duck Creek Village, Southern Utah",
   },
   contactHeader: {
-    src: "placeholder:band",
-    alt: "Warm corner of The Lofty Nest boutique",
-    placeholderLabel: "Contact header image",
+    src: "/images/cedar-city-sunset.jpg",
+    alt: "Warm golden sunset through a lone tree over the mountains near Duck Creek Village, Southern Utah",
   },
   settingBand: {
-    src: "placeholder:landscape",
-    alt: "Duck Creek Village mountain landscape in Southern Utah",
-    placeholderLabel: "Duck Creek landscape (Jade Harris / Manic Depictions)",
+    src: "/images/asay-knoll-meadow.jpg",
+    alt: "A sage meadow with yellow rabbitbrush and distant pink cliffs on the high plateau near Duck Creek Village, Southern Utah",
   },
 } satisfies Record<string, ImageRef>;
 
