@@ -7,12 +7,11 @@ export const SITE = {
   tagline: "Consign to Design",
   shortDescription:
     "Quality consignment furniture and home décor, plus new items, styled professionally in a boutique setting in Duck Creek Village, Utah.",
-  // The canonical production URL. Update when the real domain is connected in Vercel.
-  url: "https://theloftynest.com",
+  // The canonical site origin lives in src/lib/config.ts as SITE_URL (env-driven,
+  // deploy-scoped — see issue #15). The shop phone lives there too, as
+  // SHOP_PHONE_DISPLAY/SHOP_PHONE_E164/SHOP_PHONE_HREF (single source).
   foundedYear: 2013,
   foundedDateISO: "2013-12-24",
-  phone: "(435) 682-3526",
-  phoneHref: "tel:+14356823526",
   // Destination email is also read from env (CONSIGN_DEST_EMAIL) for delivery;
   // this is the public-facing address shown on the site.
   email: "theloftynest.erica@gmail.com",

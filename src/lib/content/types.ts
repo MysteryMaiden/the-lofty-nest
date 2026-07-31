@@ -107,9 +107,9 @@ export interface SiteSettings {
   foundedYear: number;
   foundedDateISO: string;
 
-  phone: string; // display: "(435) 682-3526"
-  phoneHref: string; // "tel:+14356823526"
-  phoneE164: string; // "+14356823526" — the schema.org telephone value
+  phone: string; // display form, e.g. "(435) 682-3526" — single source: src/lib/config.ts
+  phoneHref: string; // "tel:" + E.164, for click-to-call links
+  phoneE164: string; // E.164 form — the schema.org telephone value
   email: string;
 
   address: PostalAddress;

@@ -16,7 +16,7 @@ export default async function LocalBusinessJsonLd() {
     image: `${SITE_URL}/logo-transparent.png`,
     logo: `${SITE_URL}/logo-transparent.png`,
     url: SITE_URL,
-    telephone: "+14356823526",
+    telephone: settings.phoneE164,
     email: settings.email,
     priceRange: settings.priceRange,
     foundingDate: settings.foundedDateISO,
