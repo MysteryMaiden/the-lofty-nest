@@ -3,8 +3,6 @@ import type { GalleryItem, SiteSettings } from "./types";
 import {
   SITE,
   HOURS,
-  HOURS_SUMMARY,
-  OPENING_HOURS_SPEC,
   GOOGLE_MAPS_DIRECTIONS,
   GOOGLE_MAPS_EMBED,
   NAV_LINKS,
@@ -12,6 +10,7 @@ import {
 import { GALLERY_ITEMS } from "@/content/items";
 import { SITE_IMAGES } from "@/lib/images";
 import { COPY } from "@/content/copy";
+import { renderHoursTable, summarizeHours, toOpeningHoursSpec } from "@/lib/hours";
 
 // Reads today's compile-time constants and shapes them to the ContentProvider
 // interface. Ships now, over content/*. A future CMS-backed provider
@@ -54,9 +53,9 @@ export const localProvider: ContentProvider = {
       socials: { ...SITE.socials },
       priceRange: SITE.priceRange,
 
-      hours: HOURS.map((row) => ({ ...row })),
-      hoursSummary: HOURS_SUMMARY,
-      openingHours: OPENING_HOURS_SPEC.map((spec) => ({ ...spec })),
+      hours: renderHoursTable(HOURS),
+      hoursSummary: summarizeHours(HOURS),
+      openingHours: toOpeningHoursSpec(HOURS),
 
       mapsDirectionsUrl: GOOGLE_MAPS_DIRECTIONS,
       mapsEmbedUrl: GOOGLE_MAPS_EMBED,

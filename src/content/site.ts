@@ -40,39 +40,21 @@ export const SITE = {
 
 // Standard hours. NEEDS-ERICA: confirm current seasonal hours (winter differs).
 // Order matters for display; `closed` rows render as "Closed".
-export type HoursRow = {
-  day: string;
-  short: string;
-  open: string | null;
-  close: string | null;
-  closed: boolean;
-};
+//
+// Single stored representation (24h). hoursSummary and openingHours are
+// DERIVED from this by src/lib/hours.ts inside the content provider — see
+// issue #14. Editing this table is now the only place hours need to change;
+// the footer summary and the schema.org JSON-LD can no longer drift from it.
+import type { StoredHoursRow } from "@/lib/hours";
 
-export const HOURS: HoursRow[] = [
-  { day: "Monday", short: "Mon", open: null, close: null, closed: true },
-  { day: "Tuesday", short: "Tue", open: null, close: null, closed: true },
-  { day: "Wednesday", short: "Wed", open: null, close: null, closed: true },
-  { day: "Thursday", short: "Thu", open: "10:00 AM", close: "5:00 PM", closed: false },
-  { day: "Friday", short: "Fri", open: "10:00 AM", close: "5:00 PM", closed: false },
-  { day: "Saturday", short: "Sat", open: "10:00 AM", close: "5:00 PM", closed: false },
-  { day: "Sunday", short: "Sun", open: "11:00 AM", close: "3:00 PM", closed: false },
-];
-
-// Condensed hours summary for footer / hero strip.
-export const HOURS_SUMMARY = "Thu–Sat 10–5 · Sun 11–3 · Mon–Wed closed";
-
-// Schema.org openingHoursSpecification format (24h). Mirrors HOURS above.
-export const OPENING_HOURS_SPEC = [
-  {
-    days: ["Thursday", "Friday", "Saturday"],
-    opens: "10:00",
-    closes: "17:00",
-  },
-  {
-    days: ["Sunday"],
-    opens: "11:00",
-    closes: "15:00",
-  },
+export const HOURS: StoredHoursRow[] = [
+  { day: "Monday", short: "Mon", closed: true, open: null, close: null },
+  { day: "Tuesday", short: "Tue", closed: true, open: null, close: null },
+  { day: "Wednesday", short: "Wed", closed: true, open: null, close: null },
+  { day: "Thursday", short: "Thu", closed: false, open: "10:00", close: "17:00" },
+  { day: "Friday", short: "Fri", closed: false, open: "10:00", close: "17:00" },
+  { day: "Saturday", short: "Sat", closed: false, open: "10:00", close: "17:00" },
+  { day: "Sunday", short: "Sun", closed: false, open: "11:00", close: "15:00" },
 ];
 
 export const GOOGLE_MAPS_DIRECTIONS =
