@@ -36,6 +36,7 @@ Copy `.env.example` → `.env.local` for local dev, and set the same keys in
 
 | Variable | Required to go live? | Purpose |
 |---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical origin; drives canonical URLs, the sitemap, `metadataBase`, and the JSON-LD `@id`. Defaults to `https://theloftynest.com`. |
 | `RESEND_API_KEY` | Yes (for email) | Resend API key. Without it, form submissions are logged but **not emailed**. |
 | `CONSIGN_DEST_EMAIL` | Recommended | Destination inbox for submissions. Defaults to `theloftynest.erica@gmail.com`. |
 | `RESEND_FROM_EMAIL` | Recommended | Verified "from" address. Use `onboarding@resend.dev` until the real domain is verified in Resend, then switch to e.g. `hello@theloftynest.com`. |
@@ -59,8 +60,9 @@ Copy `.env.example` → `.env.local` for local dev, and set the same keys in
 4. (Optional) Create a **Vercel Blob** store; set `BLOB_READ_WRITE_TOKEN` to
    enable consignment photo uploads.
 5. Set `CONSIGN_DEST_EMAIL` to the confirmed destination inbox.
-6. Connect the real domain in Vercel and update `SITE.url` in
-   `src/content/site.ts` (drives canonical URLs, sitemap, and JSON-LD `@id`).
+6. Connect the real domain in Vercel and set `NEXT_PUBLIC_SITE_URL` in
+   **Vercel → Project Settings → Environment Variables** (drives canonical
+   URLs, sitemap, and JSON-LD `@id`).
 7. Confirm the **hours**, **address pin (geo coords)**, and other items in
    `CONTENT-TODO.md` before launch — wrong hours in structured data is worse
    than none.

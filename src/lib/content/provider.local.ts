@@ -11,6 +11,7 @@ import { GALLERY_ITEMS } from "@/content/items";
 import { SITE_IMAGES } from "@/lib/images";
 import { COPY } from "@/content/copy";
 import { renderHoursTable, summarizeHours, toOpeningHoursSpec } from "@/lib/hours";
+import { SHOP_PHONE_DISPLAY, SHOP_PHONE_E164, SHOP_PHONE_HREF } from "@/lib/config";
 
 // Reads today's compile-time constants and shapes them to the ContentProvider
 // interface. Ships now, over content/*. A future CMS-backed provider
@@ -43,9 +44,9 @@ export const localProvider: ContentProvider = {
       foundedYear: SITE.foundedYear,
       foundedDateISO: SITE.foundedDateISO,
 
-      phone: SITE.phone,
-      phoneHref: SITE.phoneHref,
-      phoneE164: "+14356823526",
+      phone: SHOP_PHONE_DISPLAY,
+      phoneHref: SHOP_PHONE_HREF,
+      phoneE164: SHOP_PHONE_E164,
       email: SITE.email,
 
       address: { ...SITE.address },
