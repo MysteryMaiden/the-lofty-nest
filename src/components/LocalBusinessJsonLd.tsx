@@ -1,4 +1,5 @@
 import { SITE, OPENING_HOURS_SPEC } from "@/content/site";
+import { safeJsonLd } from "@/lib/jsonld";
 
 // LocalBusiness (FurnitureStore) structured data for the global layout.
 // Hours mirror content/site.ts — NEEDS-ERICA confirmation before launch
@@ -42,7 +43,7 @@ export default function LocalBusinessJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
     />
   );
 }
