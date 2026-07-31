@@ -2,30 +2,14 @@
 // The price/status/sku/consignorRef fields are e-commerce SEAMS — present in the
 // model but UNUSED in v1. When commerce is enabled, the same records render as
 // shoppable product cards with no data migration. (See design §5.1.)
+//
+// GalleryItem/ItemCategory/ItemStatus live canonically in
+// src/lib/content/types.ts; re-exported here because src/components/GalleryGrid.tsx
+// and src/app/api/consign/route.ts import them at this path.
 
-export type ItemStatus = "available" | "sold" | "pending";
+import type { GalleryItem, ItemCategory, ItemStatus } from "@/lib/content/types";
 
-export type ItemCategory =
-  | "furniture"
-  | "lighting"
-  | "decor"
-  | "seasonal"
-  | "other";
-
-export interface GalleryItem {
-  id: string; // stable slug, used for /gallery/[id]
-  title: string;
-  category: ItemCategory;
-  description?: string;
-  images: { src: string; alt: string }[]; // alt required for SEO/a11y
-
-  // --- e-commerce seams (unused/ignored in v1) ---
-  price?: number; // cents
-  status?: ItemStatus; // defaults "available"
-  sku?: string;
-  consignorRef?: string; // internal, never rendered publicly
-  featured?: boolean;
-}
+export type { GalleryItem, ItemCategory, ItemStatus };
 
 export const CATEGORY_LABELS: Record<ItemCategory, string> = {
   furniture: "Furniture",
@@ -205,9 +189,3 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     ],
   },
 ];
-
-export const FEATURED_ITEMS = GALLERY_ITEMS.filter((i) => i.featured);
-
-export function getItemById(id: string): GalleryItem | undefined {
-  return GALLERY_ITEMS.find((i) => i.id === id);
-}

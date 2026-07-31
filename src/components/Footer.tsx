@@ -1,29 +1,25 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  SITE,
-  NAV_LINKS,
-  HOURS_SUMMARY,
-  GOOGLE_MAPS_DIRECTIONS,
-} from "@/content/site";
+import { getSiteSettings } from "@/lib/content";
 
-export default function Footer() {
+export default async function Footer() {
+  const settings = await getSiteSettings();
   const year = new Date().getFullYear();
   return (
     <footer className="mt-20 border-t border-taupe/15 bg-cream">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link href="/" className="flex items-center gap-3" aria-label={`${SITE.name} — home`}>
+          <Link href="/" className="flex items-center gap-3" aria-label={`${settings.name} — home`}>
             <Image
               src="/logo-transparent.png"
-              alt={`${SITE.name} logo`}
+              alt={`${settings.name} logo`}
               width={48}
               height={52}
               className="h-12 w-auto"
             />
           </Link>
           <p className="mt-4 max-w-xs text-sm text-taupe">
-            {SITE.tagline}. Consignment furniture &amp; home décor in Duck Creek
+            {settings.tagline}. Consignment furniture &amp; home décor in Duck Creek
             Village, Utah.
           </p>
         </div>
@@ -31,20 +27,20 @@ export default function Footer() {
         <div>
           <h2 className="font-heading text-base text-charcoal">Visit</h2>
           <address className="mt-3 not-italic text-sm text-taupe">
-            {SITE.address.street}
+            {settings.address.street}
             <br />
-            {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+            {settings.address.city}, {settings.address.region} {settings.address.postalCode}
             <br />
-            <a href={SITE.phoneHref} className="link-underline mt-2 inline-block">
-              {SITE.phone}
+            <a href={settings.phoneHref} className="link-underline mt-2 inline-block">
+              {settings.phone}
             </a>
             <br />
-            <a href={`mailto:${SITE.email}`} className="link-underline">
-              {SITE.email}
+            <a href={`mailto:${settings.email}`} className="link-underline">
+              {settings.email}
             </a>
           </address>
           <a
-            href={GOOGLE_MAPS_DIRECTIONS}
+            href={settings.mapsDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="link-underline mt-3 inline-block text-sm"
@@ -55,7 +51,7 @@ export default function Footer() {
 
         <div>
           <h2 className="font-heading text-base text-charcoal">Hours</h2>
-          <p className="mt-3 text-sm text-taupe">{HOURS_SUMMARY}</p>
+          <p className="mt-3 text-sm text-taupe">{settings.hoursSummary}</p>
           <p className="mt-2 text-xs text-taupe">
             Hours can vary seasonally — call ahead or check our socials.
           </p>
@@ -64,7 +60,7 @@ export default function Footer() {
         <div>
           <h2 className="font-heading text-base text-charcoal">Explore</h2>
           <ul className="mt-3 space-y-2 text-sm">
-            {NAV_LINKS.map((link) => (
+            {settings.navLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="text-taupe hover:text-charcoal">
                   {link.label}
@@ -74,7 +70,7 @@ export default function Footer() {
           </ul>
           <div className="mt-4 flex gap-4">
             <a
-              href={SITE.socials.instagram}
+              href={settings.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="text-taupe hover:text-charcoal"
@@ -83,7 +79,7 @@ export default function Footer() {
               Instagram
             </a>
             <a
-              href={SITE.socials.facebook}
+              href={settings.socials.facebook}
               target="_blank"
               rel="noopener noreferrer"
               className="text-taupe hover:text-charcoal"
@@ -99,7 +95,7 @@ export default function Footer() {
         <div className="container-page py-6 text-xs text-taupe">
           <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
             <p>
-              © {year} {SITE.name} · Est. {SITE.foundedYear}
+              © {year} {settings.name} · Est. {settings.foundedYear}
             </p>
             <p>Duck Creek Village, Utah</p>
           </div>

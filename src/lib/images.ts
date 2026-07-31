@@ -7,13 +7,13 @@
 // A normal path (e.g. "/images/hero.jpg") is rendered by next/image.
 //
 // Every slot below is also listed in CONTENT-TODO.md.
+//
+// ImageRef lives canonically in src/lib/content/types.ts; re-exported here
+// because src/components/SiteImage.tsx and PageHeader.tsx import it at this path.
 
-export type ImageRef = {
-  src: string;
-  alt: string;
-  // label shown inside the placeholder block until a real image is supplied
-  placeholderLabel?: string;
-};
+import type { ImageRef } from "@/lib/content/types";
+
+export type { ImageRef };
 
 export const SITE_IMAGES = {
   heroHome: {
