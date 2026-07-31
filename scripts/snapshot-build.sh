@@ -27,9 +27,15 @@ while read -r f; do
   # when the rendered markup is byte-identical. That's a build-artifact detail,
   # not something a visitor perceives, so Tier 2 (visitor-visible) normalises
   # it the same way Tier 1 normalises BUILD_ID. Tier 1 stays fully raw.
+  # Then drop pure asset-reference tags (<link .../>, empty <script src=...>)
+  # entirely — adding a new route segment or error boundary changes which
+  # chunks a page preloads, which is unavoidable and not visitor-visible.
+  # scripts/filter-asset-tags.py leaves inline content (e.g. ld+json <script>
+  # blocks) untouched — only reference-only tags are dropped.
   perl -0777 -pe 's{<script>\(?self\.__next_f.*?</script>}{}gs' "$OUT/strict/$f" \
     | tr '<' '\n<' | grep -v '^$' \
     | sed -E 's#(/_next/static/[A-Za-z0-9_./-]*/)([A-Za-z0-9_.]+)-[0-9a-f]{6,20}\.(js|css)#\1\2-__HASH__.\3#g' \
+    | python3 "$(dirname "$0")/filter-asset-tags.py" \
     > "$OUT/visible/$f"
 done
 
