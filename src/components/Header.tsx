@@ -4,9 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS, SITE } from "@/content/site";
+import type { NavLink } from "@/lib/content/types";
 
-export default function Header() {
+type Props = {
+  siteName: string;
+  navLinks: readonly NavLink[];
+};
+
+export default function Header({ siteName, navLinks }: Props) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -19,18 +24,18 @@ export default function Header() {
         <Link
           href="/"
           className="flex items-center gap-3"
-          aria-label={`${SITE.name} — home`}
+          aria-label={`${siteName} — home`}
         >
           <Image
             src="/logo-transparent.png"
-            alt={`${SITE.name} logo`}
+            alt={`${siteName} logo`}
             width={56}
             height={60}
             className="h-12 w-auto"
             priority
           />
           <span className="sr-only sm:not-sr-only font-heading text-lg text-charcoal">
-            {SITE.name}
+            {siteName}
           </span>
         </Link>
 
@@ -38,7 +43,7 @@ export default function Header() {
           aria-label="Primary"
           className="hidden items-center gap-6 lg:flex"
         >
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -96,7 +101,7 @@ export default function Header() {
           className="border-t border-taupe/15 bg-white lg:hidden"
         >
           <ul className="container-page flex flex-col py-3">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}

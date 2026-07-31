@@ -4,25 +4,31 @@ import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
 import SiteImage from "@/components/SiteImage";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { SITE } from "@/content/site";
-import { SITE_IMAGES } from "@/lib/images";
+import { getSiteSettings, getSiteImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Our Story",
-  description:
-    "The story behind The Lofty Nest — a curated consignment furniture and home-décor boutique in Duck Creek Village, Utah, owned by Erica since 2013.",
-  path: "/about",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Our Story",
+    description:
+      "The story behind The Lofty Nest — a curated consignment furniture and home-décor boutique in Duck Creek Village, Utah, owned by Erica since 2013.",
+    path: "/about",
+  });
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [settings, siteImages] = await Promise.all([
+    getSiteSettings(),
+    getSiteImages(),
+  ]);
+
   return (
     <>
       <Breadcrumbs items={[{ label: "Our Story", href: "/about" }]} />
       <PageHeader
         title="Our Story"
         subtitle="Consign to Design — a curated boutique in the mountains of Southern Utah."
-        image={SITE_IMAGES.aboutHeader}
+        image={siteImages.aboutHeader}
       />
 
       <Section tone="white">
@@ -49,7 +55,7 @@ export default function AboutPage() {
           </div>
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-soft">
             <SiteImage
-              image={SITE_IMAGES.storefrontFeature}
+              image={siteImages.storefrontFeature}
               fill
               sizes="(max-width: 768px) 100vw, 320px"
             />
@@ -76,7 +82,7 @@ export default function AboutPage() {
         <div className="grid items-center gap-10 md:grid-cols-[260px_1fr]">
           <div className="relative mx-auto aspect-square w-full max-w-[260px] overflow-hidden rounded-2xl">
             <SiteImage
-              image={SITE_IMAGES.ericaPortrait}
+              image={siteImages.ericaPortrait}
               fill
               sizes="260px"
             />
@@ -112,8 +118,8 @@ export default function AboutPage() {
           </div>
           <p className="mt-6 text-sm text-taupe">
             Questions? Call us at{" "}
-            <a href={SITE.phoneHref} className="link-underline">
-              {SITE.phone}
+            <a href={settings.phoneHref} className="link-underline">
+              {settings.phone}
             </a>
             .
           </p>

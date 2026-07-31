@@ -3,8 +3,7 @@ import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ConsignForm from "@/components/ConsignForm";
-import { SITE } from "@/content/site";
-import { SITE_IMAGES } from "@/lib/images";
+import { getSiteSettings, getSiteImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { issueFormToken } from "@/lib/formToken";
 
@@ -12,12 +11,14 @@ import { issueFormToken } from "@/lib/formToken";
 // token (the anti-spam trap). A statically cached token would be stale on load.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Consign With Us",
-  description:
-    "Consign quality furniture and home décor at The Lofty Nest in Duck Creek Village, Utah. 50/50 split, collaborative pricing, professional merchandising. Submit your item online.",
-  path: "/consign",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Consign With Us",
+    description:
+      "Consign quality furniture and home décor at The Lofty Nest in Duck Creek Village, Utah. 50/50 split, collaborative pricing, professional merchandising. Submit your item online.",
+    path: "/consign",
+  });
+}
 
 const STEPS = [
   {
@@ -46,14 +47,19 @@ const ACCEPT = [
 
 const REJECT = ["Appliances", "Mattresses", "Crafts", "Dirty or worn items"];
 
-export default function ConsignPage() {
+export default async function ConsignPage() {
+  const [settings, siteImages] = await Promise.all([
+    getSiteSettings(),
+    getSiteImages(),
+  ]);
+
   return (
     <>
       <Breadcrumbs items={[{ label: "Consign", href: "/consign" }]} />
       <PageHeader
         title="Consign With Us"
         subtitle="Consign to Design — turn your quality pieces into cash, beautifully merchandised."
-        image={SITE_IMAGES.consignHeader}
+        image={siteImages.consignHeader}
       />
 
       {/* How it works */}
@@ -142,8 +148,8 @@ export default function ConsignPage() {
             furniture, please submit a photo first rather than hauling it in. For
             small décor, you&apos;re welcome to bring it straight to the shop. You
             can also email us directly at{" "}
-            <a href={`mailto:${SITE.email}`} className="link-underline">
-              {SITE.email}
+            <a href={`mailto:${settings.email}`} className="link-underline">
+              {settings.email}
             </a>
             .
           </p>

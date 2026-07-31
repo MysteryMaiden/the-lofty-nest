@@ -3,29 +3,35 @@ import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactForm from "@/components/ContactForm";
-import { SITE } from "@/content/site";
-import { SITE_IMAGES } from "@/lib/images";
+import { getSiteSettings, getSiteImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { issueFormToken } from "@/lib/formToken";
 
 // Render dynamically so each visitor gets a fresh, server-minted timing token.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Contact",
-  description:
-    "Get in touch with The Lofty Nest in Duck Creek Village, Utah — send a message, call, or find us on Instagram and Facebook.",
-  path: "/contact",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Contact",
+    description:
+      "Get in touch with The Lofty Nest in Duck Creek Village, Utah — send a message, call, or find us on Instagram and Facebook.",
+    path: "/contact",
+  });
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [settings, siteImages] = await Promise.all([
+    getSiteSettings(),
+    getSiteImages(),
+  ]);
+
   return (
     <>
       <Breadcrumbs items={[{ label: "Contact", href: "/contact" }]} />
       <PageHeader
         title="Contact"
         subtitle="Send us a hello, a high five, a question, or any other lovely comment."
-        image={SITE_IMAGES.contactHeader}
+        image={siteImages.contactHeader}
       />
 
       <Section tone="white">
@@ -49,16 +55,16 @@ export default function ContactPage() {
               <div>
                 <dt className="font-heading text-sm text-charcoal">Phone</dt>
                 <dd className="mt-1">
-                  <a href={SITE.phoneHref} className="link-underline">
-                    {SITE.phone}
+                  <a href={settings.phoneHref} className="link-underline">
+                    {settings.phone}
                   </a>
                 </dd>
               </div>
               <div>
                 <dt className="font-heading text-sm text-charcoal">Email</dt>
                 <dd className="mt-1">
-                  <a href={`mailto:${SITE.email}`} className="link-underline">
-                    {SITE.email}
+                  <a href={`mailto:${settings.email}`} className="link-underline">
+                    {settings.email}
                   </a>
                 </dd>
               </div>
@@ -66,10 +72,10 @@ export default function ContactPage() {
                 <dt className="font-heading text-sm text-charcoal">Visit</dt>
                 <dd className="mt-1">
                   <address className="not-italic">
-                    {SITE.address.street}
+                    {settings.address.street}
                     <br />
-                    {SITE.address.city}, {SITE.address.region}{" "}
-                    {SITE.address.postalCode}
+                    {settings.address.city}, {settings.address.region}{" "}
+                    {settings.address.postalCode}
                   </address>
                 </dd>
               </div>
@@ -77,7 +83,7 @@ export default function ContactPage() {
                 <dt className="font-heading text-sm text-charcoal">Social</dt>
                 <dd className="mt-1 flex gap-4">
                   <a
-                    href={SITE.socials.instagram}
+                    href={settings.socials.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="link-underline"
@@ -85,7 +91,7 @@ export default function ContactPage() {
                     Instagram
                   </a>
                   <a
-                    href={SITE.socials.facebook}
+                    href={settings.socials.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="link-underline"

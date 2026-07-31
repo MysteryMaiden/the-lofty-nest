@@ -4,26 +4,32 @@ import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
 import GalleryGrid from "@/components/GalleryGrid";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { GALLERY_ITEMS } from "@/content/items";
-import { SITE } from "@/content/site";
-import { SITE_IMAGES } from "@/lib/images";
+import { listGalleryItems, getSiteSettings, getSiteImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Gallery",
-  description:
-    "A look at the kind of consigned and new furniture, lighting, and home décor The Lofty Nest carries in Duck Creek Village, Utah — and how we style it. Stock is one-of-a-kind and always changing.",
-  path: "/gallery",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Gallery",
+    description:
+      "A look at the kind of consigned and new furniture, lighting, and home décor The Lofty Nest carries in Duck Creek Village, Utah — and how we style it. Stock is one-of-a-kind and always changing.",
+    path: "/gallery",
+  });
+}
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const [items, settings, siteImages] = await Promise.all([
+    listGalleryItems(),
+    getSiteSettings(),
+    getSiteImages(),
+  ]);
+
   return (
     <>
       <Breadcrumbs items={[{ label: "Gallery", href: "/gallery" }]} />
       <PageHeader
         title="Gallery"
         subtitle="A look at the kind of furniture, lighting, and home décor we carry — and how we style it in the shop."
-        image={SITE_IMAGES.galleryHeader}
+        image={siteImages.galleryHeader}
       />
 
       <Section tone="white">
@@ -36,7 +42,7 @@ export default function GalleryPage() {
             what&apos;s in the shop today.
           </p>
         </div>
-        <GalleryGrid items={GALLERY_ITEMS} />
+        <GalleryGrid items={items} />
       </Section>
 
       <Section tone="cream">
@@ -47,7 +53,7 @@ export default function GalleryPage() {
           <p className="mt-5 text-lg text-taupe">
             New arrivals come in all the time. Follow us on{" "}
             <a
-              href={SITE.socials.instagram}
+              href={settings.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="link-underline"

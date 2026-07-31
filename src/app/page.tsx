@@ -2,17 +2,29 @@ import Link from "next/link";
 import Section from "@/components/Section";
 import SiteImage from "@/components/SiteImage";
 import GalleryGrid from "@/components/GalleryGrid";
-import { SITE, HOURS_SUMMARY, GOOGLE_MAPS_DIRECTIONS } from "@/content/site";
-import { FEATURED_ITEMS } from "@/content/items";
-import { SITE_IMAGES } from "@/lib/images";
+import {
+  listGalleryItems,
+  getSiteSettings,
+  getCopy,
+  getSiteImages,
+} from "@/lib/content";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [heroEyebrow, heroTitle, settings, siteImages, featuredItems] =
+    await Promise.all([
+      getCopy("home.hero.eyebrow"),
+      getCopy("home.hero.title"),
+      getSiteSettings(),
+      getSiteImages(),
+      listGalleryItems({ featured: true, limit: 6 }),
+    ]);
+
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-charcoal">
         <div className="absolute inset-0">
-          <SiteImage image={SITE_IMAGES.heroHome} fill rounded={false} priority />
+          <SiteImage image={siteImages.heroHome} fill rounded={false} priority />
           {/* Directional scrim: dark on the left where the copy sits (for legible
               near-white text) fading to clear on the right so the sunset and tree
               stay vivid. Replaces the old flat white wash that fogged the image. */}
@@ -23,13 +35,13 @@ export default function HomePage() {
         </div>
         <div className="container-page relative py-24 sm:py-32">
           <p className="font-heading text-sm uppercase tracking-[0.2em] text-sage-50">
-            Duck Creek Village, Utah
+            {heroEyebrow}
           </p>
           <h1 className="mt-3 max-w-2xl font-heading text-5xl text-cream sm:text-6xl">
-            Consign to Design
+            {heroTitle}
           </h1>
           <p className="mt-5 max-w-xl text-lg text-cream/90">
-            {SITE.shortDescription}
+            {settings.shortDescription}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/consign" className="btn-primary">
@@ -63,11 +75,11 @@ export default function HomePage() {
         <div className="grid items-center gap-8 md:grid-cols-2">
           <div>
             <h2 className="font-heading text-2xl text-charcoal">Come see us</h2>
-            <p className="mt-3 text-lg text-charcoal/80">{HOURS_SUMMARY}</p>
+            <p className="mt-3 text-lg text-charcoal/80">{settings.hoursSummary}</p>
             <address className="mt-3 not-italic text-taupe">
-              {SITE.address.street}
+              {settings.address.street}
               <br />
-              {SITE.address.city}, {SITE.address.region} {SITE.address.postalCode}
+              {settings.address.city}, {settings.address.region} {settings.address.postalCode}
             </address>
           </div>
           <div className="flex flex-wrap gap-4 md:justify-end">
@@ -75,7 +87,7 @@ export default function HomePage() {
               Hours &amp; directions
             </Link>
             <a
-              href={GOOGLE_MAPS_DIRECTIONS}
+              href={settings.mapsDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary"
@@ -105,7 +117,7 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="mt-8">
-          <GalleryGrid items={FEATURED_ITEMS.slice(0, 6)} />
+          <GalleryGrid items={featuredItems} />
         </div>
         <div className="mt-8 text-center sm:hidden">
           <Link href="/gallery" className="btn-secondary">
@@ -139,7 +151,7 @@ export default function HomePage() {
         <div className="grid items-center gap-10 md:grid-cols-2">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
             <SiteImage
-              image={SITE_IMAGES.settingBand}
+              image={siteImages.settingBand}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
             />

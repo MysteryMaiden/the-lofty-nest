@@ -4,17 +4,14 @@ import type { Metadata } from "next";
 import Section from "@/components/Section";
 import SiteImage from "@/components/SiteImage";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import {
-  GALLERY_ITEMS,
-  getItemById,
-  CATEGORY_LABELS,
-} from "@/content/items";
-import { SITE } from "@/content/site";
+import { CATEGORY_LABELS } from "@/content/items";
+import { listGalleryItems, getGalleryItem, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 // Pre-render all item detail pages at build time.
-export function generateStaticParams() {
-  return GALLERY_ITEMS.map((item) => ({ id: item.id }));
+export async function generateStaticParams() {
+  const items = await listGalleryItems();
+  return items.map((item) => ({ id: item.id }));
 }
 
 type Params = { params: Promise<{ id: string }> };
@@ -23,7 +20,7 @@ export async function generateMetadata({
   params,
 }: Params): Promise<Metadata> {
   const { id } = await params;
-  const item = getItemById(id);
+  const item = await getGalleryItem(id);
   if (!item) {
     return pageMetadata({
       title: "Item not found",
@@ -42,8 +39,9 @@ export async function generateMetadata({
 
 export default async function GalleryItemPage({ params }: Params) {
   const { id } = await params;
-  const item = getItemById(id);
+  const item = await getGalleryItem(id);
   if (!item) notFound();
+  const settings = await getSiteSettings();
 
   return (
     <>
@@ -86,8 +84,8 @@ export default async function GalleryItemPage({ params }: Params) {
                 right now.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <a href={SITE.phoneHref} className="btn-primary">
-                  Call {SITE.phone}
+                <a href={settings.phoneHref} className="btn-primary">
+                  Call {settings.phone}
                 </a>
                 <Link href="/visit" className="btn-secondary">
                   Visit the shop

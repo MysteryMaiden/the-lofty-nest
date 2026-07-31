@@ -2,30 +2,31 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import Section from "@/components/Section";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import {
-  SITE,
-  HOURS,
-  GOOGLE_MAPS_DIRECTIONS,
-  GOOGLE_MAPS_EMBED,
-} from "@/content/site";
-import { SITE_IMAGES } from "@/lib/images";
+import { getSiteSettings, getSiteImages } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Visit & Hours",
-  description:
-    "Visit The Lofty Nest at 885 E. Movie Ranch Dr., Duck Creek Village, UT. Hours, map, and directions — about 40 minutes from Cedar City, near Cedar Breaks, Bryce Canyon, and Zion.",
-  path: "/visit",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Visit & Hours",
+    description:
+      "Visit The Lofty Nest at 885 E. Movie Ranch Dr., Duck Creek Village, UT. Hours, map, and directions — about 40 minutes from Cedar City, near Cedar Breaks, Bryce Canyon, and Zion.",
+    path: "/visit",
+  });
+}
 
-export default function VisitPage() {
+export default async function VisitPage() {
+  const [settings, siteImages] = await Promise.all([
+    getSiteSettings(),
+    getSiteImages(),
+  ]);
+
   return (
     <>
       <Breadcrumbs items={[{ label: "Visit", href: "/visit" }]} />
       <PageHeader
         title="Visit Us"
         subtitle="Find us in Duck Creek Village — and make a day of it in Southern Utah's high country."
-        image={SITE_IMAGES.visitHeader}
+        image={siteImages.visitHeader}
       />
 
       <Section tone="white">
@@ -38,7 +39,7 @@ export default function VisitPage() {
                 Store hours for The Lofty Nest
               </caption>
               <tbody>
-                {HOURS.map((row) => (
+                {settings.hours.map((row) => (
                   <tr key={row.day} className="border-b border-taupe/15">
                     <th
                       scope="row"
@@ -57,8 +58,8 @@ export default function VisitPage() {
               {/* NEEDS-ERICA: confirm current seasonal hours. */}
               Hours can vary seasonally in our mountain village — if you&apos;re
               making a special trip, give us a call first at{" "}
-              <a href={SITE.phoneHref} className="link-underline">
-                {SITE.phone}
+              <a href={settings.phoneHref} className="link-underline">
+                {settings.phone}
               </a>
               .
             </p>
@@ -68,31 +69,31 @@ export default function VisitPage() {
           <div>
             <h2 className="font-heading text-3xl text-charcoal">Find us</h2>
             <address className="mt-6 not-italic text-lg text-taupe">
-              {SITE.address.street}
+              {settings.address.street}
               <br />
-              {SITE.address.city}, {SITE.address.region}{" "}
-              {SITE.address.postalCode}
+              {settings.address.city}, {settings.address.region}{" "}
+              {settings.address.postalCode}
               <br />
               <span className="text-sm">
-                (Mailing: {SITE.address.mailing}, {SITE.address.city},{" "}
-                {SITE.address.region} {SITE.address.postalCode})
+                (Mailing: {settings.address.mailing}, {settings.address.city},{" "}
+                {settings.address.region} {settings.address.postalCode})
               </span>
             </address>
             <p className="mt-4">
-              <a href={SITE.phoneHref} className="link-underline text-lg">
-                {SITE.phone}
+              <a href={settings.phoneHref} className="link-underline text-lg">
+                {settings.phone}
               </a>
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a
-                href={GOOGLE_MAPS_DIRECTIONS}
+                href={settings.mapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
               >
                 Get directions
               </a>
-              <a href={SITE.phoneHref} className="btn-secondary">
+              <a href={settings.phoneHref} className="btn-secondary">
                 Call the shop
               </a>
             </div>
@@ -106,7 +107,7 @@ export default function VisitPage() {
         <div className="mt-6 overflow-hidden rounded-2xl border border-taupe/15 shadow-soft">
           <iframe
             title="Map showing The Lofty Nest in Duck Creek Village, Utah"
-            src={GOOGLE_MAPS_EMBED}
+            src={settings.mapsEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="h-[360px] w-full border-0"

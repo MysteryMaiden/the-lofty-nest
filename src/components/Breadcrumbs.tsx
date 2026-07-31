@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE } from "@/content/site";
+import { SITE_URL } from "@/lib/config";
 import { safeJsonLd } from "@/lib/jsonld";
 
 type Crumb = { label: string; href: string };
@@ -15,7 +15,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
       "@type": "ListItem",
       position: i + 1,
       name: c.label,
-      item: `${SITE.url}${c.href === "/" ? "" : c.href}`,
+      item: `${SITE_URL}${c.href === "/" ? "" : c.href}`,
     })),
   };
 
